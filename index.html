@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUTO NUMBER AUCTION</title>
+    
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNavbar" data-bs-offset="90">
+
+    
+    <div id="pageLoader" class="page-loader">
+        <div class="loader-content text-center">
+            <div class="crimson-spinner mb-3"></div>
+            <h5 class="brand-font text-crimson tracking-wider mb-1">AUTO NUMBER AUCTION</h5>
+            <small class="text-secondary">Premium raqamlar bazasi yuklanmoqda...</small>
+        </div>
+    </div>
+
+    
+    <nav id="mainNavbar" class="navbar navbar-expand-xl navbar-dark fixed-top glass-navbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+                <div class="brand-logo-icon">
+                    <i class="bi bi-car-front-fill"></i>
+                </div>
+                <div class="d-flex flex-column lh-1">
+                    <span class="brand-font fw-800 text-white fs-5">AUTO NUMBER</span>
+                    <span class="text-crimson fw-bold" style="font-size: 0.68rem; letter-spacing: 2.5px;">AUCTION UZ</span>
+                </div>
+            </a>
+
+            
+            <div class="d-flex align-items-center gap-2 order-xl-3">
+                <button class="btn btn-crimson-outline position-relative cart-trigger-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas">
+                    <i class="bi bi-bag-check-fill fs-5"></i>
+                    <span class="d-none d-sm-inline ms-1 fw-semibold">Savatcha</span>
+                    <span id="cartBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-crimson text-white fw-bold">
+                        0
+                    </span>
+                </button>
+
+                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavContent" aria-controls="navbarNavContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse order-xl-2" id="navbarNavContent">
+                <ul class="navbar-nav mx-auto mb-2 mb-xl-0 gap-xl-1">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Bosh sahifa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-filter-link" href="#marketplace" data-filter-type="all">Barcha raqamlar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#regions">Viloyatlar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-filter-link" href="#marketplace" data-filter-type="category" data-filter-value="VIP raqamlar">VIP raqamlar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-filter-link" href="#marketplace" data-filter-type="category" data-filter-value="Eng qimmat">Eng qimmat</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-filter-link" href="#marketplace" data-filter-type="category" data-filter-value="O‘rtacha narx">O‘rtacha narx</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-filter-link" href="#marketplace" data-filter-type="category" data-filter-value="Eng arzon">Eng arzon</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-crimson fw-semibold" href="#sell-section">
+                            <i class="bi bi-plus-circle me-1"></i>Raqam sotish
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    
+    <section id="home" class="hero-section d-flex align-items-center">
+        <div class="hero-bg-glow"></div>
+        <div class="container position-relative z-2">
+            <div class="row align-items-center gy-5">
+                <div class="col-lg-7 reveal-up">
+                    <div class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill glass-pill mb-4">
+                        <span class="pulse-dot"></span>
+                        <span class="text-crimson small fw-semibold text-uppercase tracking-wider">O‘zbekiston №1 Premium Avtoraqam Platformasi</span>
+                    </div>
+                    
+                    <h1 class="display-4 fw-900 brand-font text-white mb-3 hero-title">
+                        O'ZBEKISTON <span class="text-crimson-gradient">AVTO RAQAMLAR</span> AUKSIONI
+                    </h1>
+                    
+                    <p class="lead text-light-muted mb-4 pe-lg-5">
+                        O'zingiz istagan raqamni toping va xarid qiling. Barcha 14 ta hudud bo‘yicha eksklyuziv, VIP va klassik davlat raqamlari yagona xavfsiz tizimda.
+                    </p>
+
+                    <!-- Hero Search Bar -->
+                    <div class="hero-search-box p-2 rounded-4 glass-card mb-4">
+                        <form id="heroSearchForm" class="row g-2 align-items-center">
+                            <div class="col-md-8">
+                                <div class="input-group input-group-lg">
+                                    <span class="input-group-text bg-transparent border-0 text-crimson">
+                                        <i class="bi bi-search"></i>
+                                    </span>
+                                    <input type="text" id="heroSearchInput" class="form-control bg-transparent border-0 text-white shadow-none" placeholder="Masalan: 01 A 777 AA, Toshkent, Alisher...">
+                                </div>
+                            </div>
+                            <div class="col-md-4 d-grid">
+                                <button type="submit" class="btn btn-crimson btn-lg fw-bold rounded-3 py-3">
+                                    Raqam qidirish
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    
+                    <div class="row g-3 pt-2">
+                        <div class="col-4">
+                            <div class="stat-item">
+                                <h4 class="fw-800 text-white mb-0" id="totalNumbersStat">32+</h4>
+                                <small class="text-secondary">Faol raqamlar</small>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stat-item border-start border-secondary border-opacity-25 ps-3">
+                                <h4 class="fw-800 text-crimson mb-0">14</h4>
+                                <small class="text-secondary">Barcha hududlar</small>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stat-item border-start border-secondary border-opacity-25 ps-3">
+                                <h4 class="fw-800 text-white mb-0">100%</h4>
+                                <small class="text-secondary">Rasmiy kafolat</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="col-lg-5 reveal-up delay-1">
+                    <div class="hero-visual-wrapper position-relative">
+                        <div class="hero-car-card rounded-4 overflow-hidden glass-card p-3">
+                            <div class="position-relative rounded-3 overflow-hidden mb-3">
+                                <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1000&q=85" alt="Luxury Black Sedan" class="img-fluid w-100 hero-car-img">
+                                <div class="car-overlay-badge">
+                                    <span class="badge bg-dark-glass text-crimson border border-crimson-subtle px-3 py-2">
+                                        <i class="bi bi-gem me-1"></i> TOP LOT #001
+                                    </span>
+                                </div>
+                            </div>
+
+                            
+                            <div class="text-center py-2">
+                                <small class="text-uppercase text-secondary d-block mb-2 tracking-wider">Eksklyuziv Shaxsiy Davlat Raqami</small>
+                                <div class="uz-plate uz-plate-lg mx-auto shadow-lg">
+                                    <div class="plate-region">01</div>
+                                    <div class="plate-divider"></div>
+                                    <div class="plate-body-segments">
+                                        <span class="plate-letter-single">A</span>
+                                        <span class="plate-digits">777</span>
+                                        <span class="plate-letters-double">AA</span>
+                                    </div>
+                                    <div class="plate-flag-box">
+                                        <div class="uz-flag-mini">
+                                            <span class="f-blue"></span>
+                                            <span class="f-red"></span>
+                                            <span class="f-white"></span>
+                                            <span class="f-red"></span>
+                                            <span class="f-green"></span>
+                                        </div>
+                                        <span class="uz-code">UZ</span>
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center mt-3 px-2 pt-2 border-top border-secondary border-opacity-25">
+                                    <div class="text-start">
+                                        <small class="text-secondary d-block">Boshlang‘ich narx</small>
+                                        <span class="fw-bold text-crimson fs-5">850 000 000 so'm</span>
+                                    </div>
+                                    <a href="#marketplace" class="btn btn-sm btn-crimson-outline rounded-pill px-3">
+                                        Auksionga o‘tish <i class="bi bi-arrow-right ms-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Regions Filter Section -->
+    <section id="regions" class="py-5 section-darker">
+        <div class="container py-3">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3">
+                <div>
+                    <span class="text-crimson text-uppercase fw-bold small tracking-wider">Hududiy qidiruv</span>
+                    <h2 class="brand-font fw-800 text-white mb-0">Barcha Viloyatlar Bo‘yicha</h2>
+                </div>
+                <button id="resetAllFiltersBtn" class="btn btn-sm btn-outline-light rounded-pill px-3 align-self-start align-self-md-auto">
+                    <i class="bi bi-arrow-counterclockwise me-1"></i> Barcha filtrlarni tozalash
+                </button>
+            </div>
+
+            
+            <div id="regionsGrid" class="row g-2 g-md-3">
+               
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="marketplace" class="py-5">
+        <div class="container py-3">
+            
+            <div class="glass-card rounded-4 p-4 mb-4">
+                <div class="row g-3 align-items-center">
+                    
+                    <div class="col-12">
+                        <div class="d-flex flex-wrap gap-2" id="categoryTabs">
+                            <button class="btn category-pill active" data-category="all">
+                                <i class="bi bi-grid-fill me-1"></i> Barcha raqamlar
+                            </button>
+                            <button class="btn category-pill" data-category="VIP raqamlar">
+                                <i class="bi bi-star-fill me-1"></i> VIP raqamlar
+                            </button>
+                            <button class="btn category-pill" data-category="Eng qimmat">
+                                <i class="bi bi-gem me-1"></i> Eng qimmat
+                            </button>
+                            <button class="btn category-pill" data-category="O‘rtacha narx">
+                                <i class="bi bi-tags-fill me-1"></i> O‘rtacha narx
+                            </button>
+                            <button class="btn category-pill" data-category="Eng arzon">
+                                <i class="bi bi-lightning-charge-fill me-1"></i> Eng arzon
+                            </button>
+                        </div>
+                    </div>
+
+                    
+                    <div class="col-lg-5">
+                        <div class="input-group">
+                            <span class="input-group-text bg-dark-input border-secondary border-opacity-25 text-crimson">
+                                <i class="bi bi-search"></i>
+                            </span>
+                            <input type="text" id="liveSearchInput" class="form-control bg-dark-input border-secondary border-opacity-25 text-white shadow-none" placeholder="Raqam, viloyat, sotuvchi yoki narx bo‘yicha qidirish...">
+                            <button class="btn btn-dark-input border-secondary border-opacity-25 text-secondary" type="button" id="clearSearchBtn" title="Tozalash">
+                                <i class="bi bi-x-lg"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <select id="regionSelectFilter" class="form-select bg-dark-input border-secondary border-opacity-25 text-white shadow-none">
+                            <option value="all">Barcha hududlar (14 ta viloyat)</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                        <select id="priceSortSelect" class="form-select bg-dark-input border-secondary border-opacity-25 text-white shadow-none">
+                            <option value="default">Saralash: Standart</option>
+                            <option value="asc">Narx: Arzondan qimmatga</option>
+                            <option value="desc">Narx: Qimmatdan arzonga</option>
+                        </select>
+                    </div>
+                </div>
+
+                
+                <div class="d-flex flex-wrap justify-content-between align-items-center mt-3 pt-3 border-top border-secondary border-opacity-25 gap-2">
+                    <div class="text-secondary small">
+                        Topilgan raqamlar soni: <span id="resultsCount" class="text-crimson fw-bold fs-6">0</span> ta
+                    </div>
+                    <div id="activeFilterBadges" class="d-flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            
+            <div id="platesGrid" class="row g-4">
+                
+            </div>
+
+            
+            <div id="noResultsBox" class="glass-card rounded-4 p-5 text-center d-none my-4">
+                <div class="empty-icon-circle mx-auto mb-3">
+                    <i class="bi bi-search text-crimson fs-1"></i>
+                </div>
+                <h4 class="brand-font text-white fw-bold">Hech qanday raqam topilmadi</h4>
+                <p class="text-secondary mx-auto mb-4" style="max-width: 480px;">
+                    Kiritilgan qidiruv so‘rovi yoki tanlangan filtrlar bo‘yicha avtoraqam mavjud emas. Qidiruv parametrlarini o‘zgartirib ko‘ring.
+                </p>
+                <button id="resetSearchEmptyBtn" class="btn btn-crimson px-4 py-2 fw-bold rounded-pill">
+                    Barcha raqamlarni ko‘rsatish
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sell Your Number Section -->
+    <section id="sell-section" class="py-5 section-darker position-relative">
+        <div class="container py-3">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="glass-card rounded-4 p-4 p-md-5 border-crimson-subtle">
+                        <div class="row g-4 align-items-center">
+                            <div class="col-lg-5">
+                                <span class="badge bg-crimson text-white fw-bold px-3 py-2 mb-3">SOTUVCHILAR UCHUN</span>
+                                <h2 class="brand-font fw-800 text-white mb-3">O‘z Avtoraqamingizni Sotuvga Qo‘ying</h2>
+                                <p class="text-secondary mb-4">
+                                    Shaxsiy davlat raqamingizning harf va raqamlarini alohida kiriting. E’loningiz darhol umumiy auksion ro‘yxatida paydo bo‘ladi.
+                                </p>
+
+                                <!-- Live Plate Preview -->
+                                <div class="p-3 rounded-4 bg-dark-subtle-box border border-secondary border-opacity-25 text-center">
+                                    <small class="text-crimson d-block mb-2 fw-semibold">Jonli ko‘rinish (Shaxsiy raqam)</small>
+                                    <div class="uz-plate mx-auto">
+                                        <div class="plate-region" id="previewRegionCode">01</div>
+                                        <div class="plate-divider"></div>
+                                        <div class="plate-body-segments">
+                                            <span class="plate-letter-single" id="previewFirstLetter">Z</span>
+                                            <span class="plate-digits" id="previewDigits">707</span>
+                                            <span class="plate-letters-double" id="previewLastLetters">ZZ</span>
+                                        </div>
+                                        <div class="plate-flag-box">
+                                            <div class="uz-flag-mini">
+                                                <span class="f-blue"></span>
+                                                <span class="f-red"></span>
+                                                <span class="f-white"></span>
+                                                <span class="f-red"></span>
+                                                <span class="f-green"></span>
+                                            </div>
+                                            <span class="uz-code">UZ</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-7">
+                                <form id="sellPlateForm" novalidate>
+                                    <div class="row g-3">
+                                        
+                                        <div class="col-md-6">
+                                            <label for="sellRegionSelect" class="form-label text-light small fw-semibold">Viloyat / Hudud kodi <span class="text-danger">*</span></label>
+                                            <select class="form-select bg-dark-input text-white" id="sellRegionSelect" required>
+                                                <option value="">Hududni tanlang...</option>
+                                            </select>
+                                            <div class="invalid-feedback">Iltimos, viloyatni tanlang.</div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label text-light small fw-semibold">Shaxsiy raqam (Harf / Raqam / Harf) <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <input type="text" class="form-control bg-dark-input text-white text-uppercase text-center fw-bold font-monospace" id="sellFirstLetterInput" placeholder="A" maxlength="1" pattern="[A-Za-z]" required title="1 ta lotin harfi">
+                                                <input type="text" class="form-control bg-dark-input text-white text-center fw-bold font-monospace" id="sellDigitsInput" placeholder="777" maxlength="3" pattern="\d{3}" required title="3 ta raqam" style="max-width: 90px;">
+                                                <input type="text" class="form-control bg-dark-input text-white text-uppercase text-center fw-bold font-monospace" id="sellLastLettersInput" placeholder="AA" maxlength="2" pattern="[A-Za-z]{2}" required title="2 ta lotin harfi">
+                                            </div>
+                                            <div class="form-text text-secondary" style="font-size: 0.72rem;">Masalan: 1-katak: <b>A</b> | 2-katak: <b>777</b> | 3-katak: <b>AA</b></div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label for="sellSellerInput" class="form-label text-light small fw-semibold">Sotuvchi ismi <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control bg-dark-input text-white" id="sellSellerInput" placeholder="Ism va familiyangiz" required>
+                                            <div class="invalid-feedback">Sotuvchi ismini kiriting.</div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label for="sellPhoneInput" class="form-label text-light small fw-semibold">Telefon raqami <span class="text-danger">*</span></label>
+                                            <input type="tel" class="form-control bg-dark-input text-white" id="sellPhoneInput" placeholder="+998 90 123 45 67" required>
+                                            <div class="invalid-feedback">Telefon raqamingizni kiriting.</div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label for="sellPriceInput" class="form-label text-light small fw-semibold">Narxi (so‘mda) <span class="text-danger">*</span></label>
+                                            <input type="number" class="form-control bg-dark-input text-white" id="sellPriceInput" placeholder="Masalan: 45000000" min="500000" step="100000" required>
+                                            <div class="invalid-feedback">To‘g‘ri narx kiriting (kamida 500 000 so‘m).</div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label for="sellCategorySelect" class="form-label text-light small fw-semibold">Raqam kategoriyasi <span class="text-danger">*</span></label>
+                                            <select class="form-select bg-dark-input text-white" id="sellCategorySelect" required>
+                                                <option value="">Kategoriyani tanlang...</option>
+                                                <option value="VIP raqamlar">VIP raqamlar</option>
+                                                <option value="Eng qimmat">Eng qimmat</option>
+                                                <option value="O‘rtacha narx">O‘rtacha narx</option>
+                                                <option value="Eng arzon">Eng arzon</option>
+                                            </select>
+                                            <div class="invalid-feedback">Kategoriyani tanlang.</div>
+                                        </div>
+
+                                        <div class="col-12">
+                                            <label for="sellDescInput" class="form-label text-light small fw-semibold">Qo‘shimcha ma’lumot <span class="text-danger">*</span></label>
+                                            <textarea class="form-control bg-dark-input text-white" id="sellDescInput" rows="2" placeholder="Raqam holati, qayta rasmiylashtirish shartlari haqida qisqacha..." required></textarea>
+                                            <div class="invalid-feedback">Qo‘shimcha ma’lumot maydonini to‘ldiring.</div>
+                                        </div>
+
+                                        <div class="col-12 pt-2">
+                                            <button type="submit" class="btn btn-crimson w-100 py-3 fw-bold fs-6 rounded-3 shadow">
+                                                <i class="bi bi-check2-circle me-2"></i> Raqamni joylashtirish
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <footer class="py-5 border-top border-secondary border-opacity-25">
+        <div class="container">
+            <div class="row gy-4 justify-content-between align-items-center">
+                <div class="col-md-5">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <div class="brand-logo-icon">
+                            <i class="bi bi-car-front-fill"></i>
+                        </div>
+                        <span class="brand-font fw-800 text-white fs-5">AUTO NUMBER AUCTION</span>
+                    </div>
+                    <p class="text-secondary small mb-0">
+                        O‘zbekiston Respublikasi bo‘ylab chiroyli va eksklyuziv avtomobil davlat raqamlarini xarid qilish va sotish bo‘yicha zamonaviy onlayn savdo maydonchasi.
+                    </p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="text-light small mb-1"><i class="bi bi-telephone-fill text-crimson me-2"></i>+998 (71) 200-77-77</p>
+                    <p class="text-secondary small mb-0">© 2026 AUTO NUMBER AUCTION. Barcha huquqlar himoyalangan.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    
+    <div class="modal fade" id="plateDetailsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-modal text-white border-crimson-subtle">
+                <div class="modal-header border-secondary border-opacity-25">
+                    <h5 class="modal-title brand-font fw-bold text-crimson">
+                        <i class="bi bi-shield-check me-2"></i>Avtoraqam Tafsilotlari
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4" id="plateDetailsBody"></div>
+                <div class="modal-footer border-secondary border-opacity-25">
+                    <button type="button" class="btn btn-outline-light rounded-pill px-4" data-bs-dismiss="modal">Yopish</button>
+                    <button type="button" class="btn btn-crimson rounded-pill px-4 fw-bold" id="modalAddToCartBtn">
+                        <i class="bi bi-bag-plus me-1"></i> Savatchaga qo‘shish
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="offcanvas offcanvas-end glass-offcanvas text-white" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+        <div class="offcanvas-header border-bottom border-secondary border-opacity-25">
+            <h5 class="offcanvas-title brand-font fw-bold d-flex align-items-center gap-2" id="cartOffcanvasLabel">
+                <i class="bi bi-bag-check-fill text-crimson"></i> Savatcha
+                <span id="offcanvasCartCount" class="badge bg-crimson text-white rounded-pill fs-6">0</span>
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div id="cartItemsContainer" class="flex-grow-1 overflow-auto pe-1"></div>
+
+            <div id="cartFooterSummary" class="pt-3 mt-3 border-top border-secondary border-opacity-25 d-none">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="text-secondary">Tanlangan raqamlar:</span>
+                    <span class="fw-bold text-white" id="cartTotalItemsText">0 ta</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="text-light fw-semibold">Umumiy summa:</span>
+                    <span class="fw-800 text-crimson fs-5" id="cartTotalPrice">0 so'm</span>
+                </div>
+                <div class="d-grid gap-2">
+                    <button id="checkoutBtn" class="btn btn-crimson py-3 fw-bold rounded-3">
+                        <i class="bi bi-credit-card-2-front me-2"></i> Buyurtmani rasmiylashtirish
+                    </button>
+                    <button id="clearCartBtn" class="btn btn-sm btn-outline-danger rounded-3">
+                        <i class="bi bi-trash3 me-1"></i> Savatchani bo‘shatish
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1090;">
+        <div id="liveToast" class="toast align-items-center text-white glass-toast border-crimson-subtle" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body d-flex align-items-center gap-2" id="toastMessageBody">
+                    <i class="bi bi-check-circle-fill text-crimson fs-5"></i>
+                    <span>Amal muvaffaqiyatli bajarildi!</span>
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="./script.js"></script>
+</body>
+</html>
